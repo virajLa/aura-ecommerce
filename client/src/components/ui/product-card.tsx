@@ -3,12 +3,19 @@ import { Product } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useAnalyticsContext } from "@/lib/analytics-provider";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const analytics = useAnalyticsContext();
+
+  const handleProductClick = () => {
+    analytics.trackProductInteraction('click', product.id, product.title, product.price);
+  };
+
   return (
     <div className="group relative flex flex-col h-full bg-white rounded-none border border-transparent hover:border-gray-100 transition-all duration-300">
       <div className="relative aspect-[4/5] overflow-hidden bg-gray-100">
@@ -49,7 +56,12 @@ export function ProductCard({ product }: ProductCardProps) {
           className="w-full justify-between group/btn hover:bg-primary hover:text-white transition-all duration-300 rounded-none border-gray-200"
           asChild
         >
-          <a href={product.affiliateLink} target="_blank" rel="noopener noreferrer">
+          <a 
+            href={product.affiliateLink} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            onClick={handleProductClick}
+          >
             View Details
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
           </a>

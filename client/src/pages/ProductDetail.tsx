@@ -1,17 +1,40 @@
 import { useRoute, Link } from "wouter";
-import { products } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Star, Truck, ShieldCheck, ArrowRight, Share2 } from "lucide-react";
-import NotFound from "./not-found"; 
+import { useEffect } from "react";
+import NotFound from "./not-found";
+import { useAffiliateTracking, generateAffiliateLink } from "@/hooks/use-affiliate";
+import { useProducts } from "@/hooks/use-products";
+import { useAnalyticsContext } from "@/lib/analytics-provider"; 
 
 export default function ProductDetail() {
   const [match, params] = useRoute("/product/:id");
-  const product = products.find((p) => p.id === params?.id);
+  const { getProductById, loading } = useProducts();
+  const product = getProductById(params?.id || "");
+  const { trackClick } = useAffiliateTracking();
+  const analytics = useAnalyticsContext();
+
+  // Track product view when component mounts
+  useEffect(() => {
+    if (product) {
+      analytics.trackProductInteraction('view', product.id, product.title, product.price);
+    }
+  }, [product, analytics]);
+
+  if (loading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
 
   if (!match || !product) {
-    return <NotFound />; 
+    return <NotFound />;
   }
+
+  const handleBuyClick = () => {
+    trackClick(product.id, product.merchant);
+    // Track affiliate click in analytics
+    analytics.trackConversion('affiliate_click', product.id, product.merchant, product.title, product.price);
+  };
 
   return (
     <div className="min-h-screen bg-background pt-24 pb-12">
@@ -73,7 +96,12 @@ export default function ProductDetail() {
 
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Button size="lg" className="rounded-none h-12 px-8 w-full sm:w-auto" asChild>
-                <a href={product.affiliateLink} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={generateAffiliateLink(product.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleBuyClick}
+                >
                   Buy at {product.merchant} <ArrowRight className="ml-2 h-4 w-4" />
                 </a>
               </Button>

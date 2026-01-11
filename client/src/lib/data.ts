@@ -58,7 +58,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 124,
     features: ['Active Noise Cancellation', '30h Battery Life', 'USB-C Charging', 'Premium Leather'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.amazon.com/dp/B08PZHYWJS?tag=auracommerce-20',
   },
   {
     id: 'p2',
@@ -72,7 +72,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 89,
     features: ['Sapphire Crystal', 'Genuine Leather', '5ATM Water Resistance', 'Japanese Movement'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.nordstrom.com/s/minimalist-chronograph-watch/123456?origin=coordinating-123456&cm_mmc=affiliate-_-linkshare-_-123456-_-product',
   },
   {
     id: 'p3',
@@ -86,7 +86,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 210,
     features: ['Waterproof Fabric', '15" Laptop Sleeve', 'Anti-theft Pocket', 'Ergonomic Straps'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.amazon.com/dp/B07ZPKN6YR?tag=auracommerce-20',
   },
   {
     id: 'p4',
@@ -100,7 +100,7 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 156,
     features: ['Borosilicate Glass', 'Reusable Filter', 'Heat Resistant', 'Dishwasher Safe'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.williams-sonoma.com/products/precision-pour-over-coffee-maker/?affiliate=auracommerce',
   },
     {
     id: 'p5',
@@ -114,7 +114,7 @@ export const products: Product[] = [
     rating: 4.5,
     reviews: 78,
     features: ['3-in-1 Charging', 'Fast Charge Support', 'LED Indicator', 'Non-slip Base'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.amazon.com/dp/B08N5NQ8HG?tag=auracommerce-20',
   },
   {
     id: 'p6',
@@ -128,7 +128,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 45,
     features: ['Dimmable', 'Linen Shade', 'Handcrafted Base', 'Warm Light'],
-    affiliateLink: '#',
+    affiliateLink: 'https://www.wayfair.com/furniture/pdp/modern-ceramic-table-lamp-u001234567?affiliate=auracommerce',
   },
 ];
 

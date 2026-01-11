@@ -1,14 +1,18 @@
 import { useState, useMemo } from "react";
+import { useSearch } from "wouter";
 import { ProductCard } from "@/components/ui/product-card";
-import { products, categories } from "@/lib/data";
+import { categories } from "@/lib/data";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Filter } from "lucide-react";
+import { useProducts } from "@/hooks/use-products";
 
-export default function Shop() {
+export default function Shop() {  const { products, loading } = useProducts();  const searchParams = useSearch();
+  const params = new URLSearchParams(searchParams);
+  const search = params.get("search") || "";
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState([0, 500]);
 
@@ -17,9 +21,10 @@ export default function Shop() {
       const categoryMatch =
         selectedCategories.length === 0 || selectedCategories.includes(product.category);
       const priceMatch = product.price >= priceRange[0] && product.price <= priceRange[1];
-      return categoryMatch && priceMatch;
+      const searchMatch = !search || product.title.toLowerCase().includes(search.toLowerCase());
+      return categoryMatch && priceMatch && searchMatch;
     });
-  }, [selectedCategories, priceRange]);
+  }, [selectedCategories, priceRange, search]);
 
   const toggleCategory = (slug: string) => {
     setSelectedCategories((prev) =>
@@ -101,7 +106,11 @@ export default function Shop() {
               <p className="text-muted-foreground">Showing {filteredProducts.length} products</p>
             </div>
             
-            {filteredProducts.length > 0 ? (
+            {loading ? (
+              <div className="py-20 text-center">
+                <p>Loading products...</p>
+              </div>
+            ) : filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
                 {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
